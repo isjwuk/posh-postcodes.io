@@ -11,6 +11,7 @@ A PowerShell wrapper for the postcodes.io API used for working with UK postcode 
 The following functions are included in this module.
 |Name | Description |
 |-----|-------------|
+|Get-BulkNearestPostcode| Returns the nearest postcodes for many longitude and latitude pairs in one call (batched in groups of 100).|
 |Get-MatchingPostcode |  Submit a postcode query and receive a complete list of postcode matches and all associated postcode data.|
 |Get-NearestOutwardCode| Returns nearest outcodes for a given longitude and latitude or a given Outcode|
 |Get-NearestPostcode   | Returns nearest postcodes for a given longitude and latitude, or a given postcode.|
@@ -77,6 +78,20 @@ codes                           : @{admin_district=E08000012;
                                     msoa=E02001364;
                                     lau2=E08000012;
                                     pfa=E23000004}
+```
+
+### Find the nearest postcodes for many locations
+``Get-BulkNearestPostcode`` takes any number of geolocations, as objects or hashtables with ``Latitude`` and ``Longitude`` properties (and optionally ``Radius`` and ``Limit``). Lists of more than 100 are sent to the API in batches automatically. One result is returned per location, in the order supplied, each with a ``query`` and a ``result`` (the postcodes found, or null if there were none).
+
+```powershell
+$places = @(
+    @{ Latitude = 51.5012;   Longitude = -0.1419 },
+    @{ Latitude = 51.406207; Longitude = -0.337634; Limit = 2 }
+)
+Get-BulkNearestPostcode -Geolocation $places | ForEach-Object { $_.result.postcode }
+
+# Or from a CSV with Latitude and Longitude columns
+Import-Csv .\sites.csv | Get-BulkNearestPostcode -Limit 1 -Radius 500
 ```
 
 ### Use a self-hosted postcodes.io instance
