@@ -1,4 +1,4 @@
-$API_ROOT="https://api.postcodes.io"
+. "$PSScriptRoot/../private/Invoke-PostcodesApi.ps1"
 <#
 .SYNOPSIS
     Geolocation data for the centroid of the outward code specified.
@@ -20,8 +20,7 @@ function Get-OutwardCode {
       [string]$outcode
     )
     process {
-        $URI="$API_ROOT/outcodes/$outcode"
-        $result=Invoke-RestMethod -Uri $URI -Method Get -SkipHttpErrorCheck
+        $result=Invoke-PostcodesApi -Path "outcodes/$outcode"
         #Return the results
         switch ($result.status) {
             200 {

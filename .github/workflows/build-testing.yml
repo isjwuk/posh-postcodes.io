@@ -7,15 +7,27 @@ jobs:
   test-pwsh:
     strategy:
       matrix:
-        platform: [macos-latest, windows-latest]
+        platform: [macos-latest, windows-latest, ubuntu-latest]
     runs-on: ${{ matrix.platform }}
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Run Pester tests (pwsh)
       run: |
         Write-host $PSVersionTable.PSVersion.Major $PSVersionTable.PSRemotingProtocolVersion.Minor
         Set-PSRepository psgallery -InstallationPolicy trusted
         Install-Module -Name Pester -MinimumVersion 5.0.4 -confirm:$false -Force
-        Invoke-Pester -Path "tests"        
+        Invoke-Pester -Path "tests"
       shell: pwsh
 
+  # Windows PowerShell 5.1 - guards against PowerShell 7-only features (issue #15)
+  test-windows-powershell:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Run Pester tests (Windows PowerShell 5.1)
+      run: |
+        Write-Host $PSVersionTable.PSVersion
+        Set-PSRepository PSGallery -InstallationPolicy Trusted
+        Install-Module -Name Pester -MinimumVersion 5.0.4 -Force -SkipPublisherCheck -Confirm:$false
+        Invoke-Pester -Path "tests"
+      shell: powershell

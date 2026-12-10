@@ -1,4 +1,4 @@
-$API_ROOT="https://api.postcodes.io"
+. "$PSScriptRoot/../private/Invoke-PostcodesApi.ps1"
 <#
 .SYNOPSIS
     Submit a postcode query and receive a complete list of postcode matches and all associated postcode data.
@@ -27,7 +27,7 @@ function Get-MatchingPostcode {
   )
 
   process {
-    $result=Invoke-RestMethod -Uri "$API_ROOT/postcodes?query=$PostcodeStart&limit=$limit" -Method Get -SkipHttpErrorCheck
+    $result=Invoke-PostcodesApi -Path 'postcodes' -Query @{ query = $PostcodeStart; limit = $limit }
     switch ($result.status) {
         200 {
            $result.result
@@ -38,3 +38,4 @@ function Get-MatchingPostcode {
     }
   }
 }
+

@@ -79,6 +79,20 @@ codes                           : @{admin_district=E08000012;
                                     pfa=E23000004}
 ```
 
+### Use a self-hosted postcodes.io instance
+By default the module calls `https://api.postcodes.io`. To use a local or self-hosted copy of the API, set the `POSTCODESIO_BASEURL` environment variable before running any of the functions.
+
+```powershell
+$env:POSTCODESIO_BASEURL = 'http://localhost:8000'
+Get-PostcodeInfo -Postcode 'SW1A 1AA'
+```
+
+Remove the variable to go back to the public API.
+
+```powershell
+Remove-Item Env:\POSTCODESIO_BASEURL
+```
+
 ### Get-Help
 
 Full descriptions and examples are available through ``Get-Help``, for example

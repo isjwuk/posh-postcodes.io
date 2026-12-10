@@ -1,4 +1,4 @@
-$API_ROOT="https://api.postcodes.io"
+. "$PSScriptRoot/../private/Invoke-PostcodesApi.ps1"
 
 <#
 .SYNOPSIS
@@ -24,7 +24,7 @@ function Get-PostcodeInfo {
             [string] $Postcode
     )
     Process {
-        $result=Invoke-RestMethod -Uri "$API_ROOT/postcodes/$Postcode" -Method Get -SkipHttpErrorCheck
+        $result=Invoke-PostcodesApi -Path "postcodes/$Postcode"
         switch ($result.status) {
             200 {
                $result.result
@@ -35,3 +35,4 @@ function Get-PostcodeInfo {
         }
     }
 }
+

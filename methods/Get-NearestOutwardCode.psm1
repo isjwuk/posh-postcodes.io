@@ -1,4 +1,4 @@
-  $API_ROOT="https://api.postcodes.io"
+. "$PSScriptRoot/../private/Invoke-PostcodesApi.ps1"
 <#
 .SYNOPSIS
     Returns nearest outcodes for a given longitude and latitude or a given Outcode
@@ -40,12 +40,10 @@ function Get-NearestOutwardCode {
       #Decide which API to use based on the Parameter set used when calling this function
       switch ($PSCmdlet.ParameterSetName) {
           'GeoLocation' {
-              $URI="$API_ROOT/outcodes/?lon=$longitude&lat=$latitude&limit=$limit&radius=$radius"
-              $result=Invoke-RestMethod -Uri $URI -Method Get -SkipHttpErrorCheck
+              $result=Invoke-PostcodesApi -Path 'outcodes/' -Query @{ lon = $Longitude; lat = $Latitude; limit = $limit; radius = $radius }
           }
           'Outcode' {
-              $URI="$API_ROOT/outcodes/$outcode/nearest?limit=$limit&radius=$radius"
-              $result=Invoke-RestMethod -Uri $URI -Method Get -SkipHttpErrorCheck
+              $result=Invoke-PostcodesApi -Path "outcodes/$outcode/nearest" -Query @{ limit = $limit; radius = $radius }
           }
       }
       #Return the results
@@ -59,6 +57,3 @@ function Get-NearestOutwardCode {
       }
     }
   }
-
-
-
