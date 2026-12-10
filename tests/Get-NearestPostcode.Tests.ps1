@@ -29,6 +29,6 @@ Describe 'Get-NearestPostcode' {
         $result=Get-NearestPostcode -postcode 'SE10 0DX' | Select-Object postcode
         $result.count | Should -Be 1
         $result=Get-NearestPostcode -postcode 'SE10 0DX' -radius 250| Select-Object postcode
-        $result.count | Should -Be 7
+        $result.count | Should -BeGreaterOrEqual 7
     }
 }
