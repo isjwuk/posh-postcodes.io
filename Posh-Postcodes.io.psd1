@@ -66,13 +66,14 @@ Description = 'A PowerShell wrapper for the postcodes.io API used for working wi
 # FormatsToProcess = @()
 
 # Modules to import as nested modules of the module specified in RootModule/ModuleToProcess
-NestedModules = @(  '.\methods\Get-PostcodeInfo.psm1',
-                    '.\methods\Test-Postcode.psm1',
-                    '.\methods\Get-NearestPostcode.psm1',
-                    '.\methods\Get-RandomPostcode.psm1',
-                    '.\methods\Get-MatchingPostcode.psm1',
-                    '.\methods\Get-NearestOutwardCode.psm1',
-                    '.\methods\Get-OutwardCode.psm1'
+# Forward slashes and the exact on-disk file name case are needed for Linux (case-sensitive) support.
+NestedModules = @(  './methods/Get-PostCodeInfo.psm1',
+                    './methods/Test-PostCode.psm1',
+                    './methods/Get-NearestPostcode.psm1',
+                    './methods/Get-RandomPostCode.psm1',
+                    './methods/Get-MatchingPostcode.psm1',
+                    './methods/Get-NearestOutwardCode.psm1',
+                    './methods/Get-OutwardCode.psm1'
                 )
 
 # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
@@ -145,4 +146,3 @@ PrivateData = @{
 # DefaultCommandPrefix = ''
 
 }
-
