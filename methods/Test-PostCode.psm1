@@ -1,4 +1,4 @@
-$API_ROOT="https://api.postcodes.io"
+. "$PSScriptRoot/../private/Invoke-PostcodesApi.ps1"
 
 <#
 .SYNOPSIS
@@ -31,7 +31,7 @@ function Test-Postcode {
     )
 
     process {
-        $result=Invoke-RestMethod -Uri "$API_ROOT/postcodes/$Postcode/validate" -Method Get -SkipHttpErrorCheck
+        $result=Invoke-PostcodesApi -Path "postcodes/$Postcode/validate"
         switch ($result.status) {
             200 {
                $result.result

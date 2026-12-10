@@ -1,4 +1,4 @@
-$API_ROOT="https://api.postcodes.io"
+. "$PSScriptRoot/../private/Invoke-PostcodesApi.ps1"
 
 <#
 .SYNOPSIS
@@ -10,7 +10,7 @@ $API_ROOT="https://api.postcodes.io"
     Returns a random postcode and all available data for that postcode.
 .EXAMPLE
     Get-RandomPostcode -Outcode 'SW19'
-    Returns a random postcode with the Outcode SW11 and all available data for that postcode.
+    Returns a random postcode with the Outcode SW19 and all available data for that postcode.
 .EXAMPLE
     'GU1','GU2' | Get-RandomPostcode
     Returns poscode data for a random postcode from each of the GU1 and GU2 outcodes.
@@ -24,7 +24,9 @@ function Get-RandomPostcode  {
     )
 
     process {
-        $result=Invoke-RestMethod -Uri "$API_ROOT/random/postcodes?outcode=$outcode" -Method Get -SkipHttpErrorCheck
+        $query=@{}
+        if ($outcode) { $query.outcode = $outcode }
+        $result=Invoke-PostcodesApi -Path 'random/postcodes' -Query $query
         switch ($result.status) {
             200 {
                $result.result
