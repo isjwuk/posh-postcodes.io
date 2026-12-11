@@ -12,6 +12,7 @@ The following functions are included in this module.
 |Name | Description |
 |-----|-------------|
 |Get-BulkNearestPostcode| Returns the nearest postcodes for many longitude and latitude pairs in one call (batched in groups of 100).|
+|Get-BulkPostcodeInfo  | Returns the data for many postcodes in one call (batched in groups of 100).|
 |Get-MatchingPostcode |  Submit a postcode query and receive a complete list of postcode matches and all associated postcode data.|
 |Get-NearestOutwardCode| Returns nearest outcodes for a given longitude and latitude or a given Outcode|
 |Get-NearestPostcode   | Returns nearest postcodes for a given longitude and latitude, or a given postcode.|
@@ -78,6 +79,19 @@ codes                           : @{admin_district=E08000012;
                                     msoa=E02001364;
                                     lau2=E08000012;
                                     pfa=E23000004}
+```
+
+### Lookup many postcodes
+``Get-BulkPostcodeInfo`` takes any number of postcodes, by parameter or from the pipeline. Lists of more than 100 are sent to the API in batches automatically. One result is returned per postcode, in the order supplied, each with a ``query`` (the postcode you supplied) and a ``result`` (the postcode data, or null if the postcode was not found).
+
+```powershell
+Get-BulkPostcodeInfo -Postcodes 'SW1A 1AA', 'L4 0TH' | ForEach-Object { $_.result.region }
+
+# Find the postcodes that were not found
+Get-BulkPostcodeInfo -Postcodes 'SW1A 1AA', 'GU1 1AB' | Where-Object { $null -eq $_.result } | Select-Object query
+
+# Or from a CSV with a Postcode column
+Import-Csv .\sites.csv | Get-BulkPostcodeInfo
 ```
 
 ### Find the nearest postcodes for many locations
