@@ -12,7 +12,7 @@
 # RootModule = ''
 
 # Version number of this module.
-ModuleVersion = '0.1.0'
+ModuleVersion = '0.2.0'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
@@ -128,7 +128,15 @@ PrivateData = @{
         # IconUri = ''
 
         # ReleaseNotes of this module
-        # ReleaseNotes = ''
+        ReleaseNotes = @'
+0.2.0
+Added: Get-BulkPostcodeInfo and Get-BulkNearestPostcode (bulk lookups, batched in groups of 100).
+Added: POSTCODESIO_BASEURL environment variable to use a self-hosted postcodes.io instance.
+Fixed: works on Windows PowerShell 5.1 (no longer relies on -SkipHttpErrorCheck).
+Fixed: module now loads on Linux (path separators and file name case).
+Fixed: help example for Get-RandomPostcode.
+Full changelog: https://github.com/isjwuk/posh-postcodes.io/blob/main/CHANGELOG.md
+'@
 
         # Prerelease string of this module
         # Prerelease = ''
