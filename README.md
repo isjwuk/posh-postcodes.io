@@ -13,11 +13,14 @@ The following functions are included in this module.
 |-----|-------------|
 |Get-BulkNearestPostcode| Returns the nearest postcodes for many longitude and latitude pairs in one call (batched in groups of 100).|
 |Get-BulkPostcodeInfo  | Returns the data for many postcodes in one call (batched in groups of 100).|
+|Get-MatchingPlace    | Searches for places by name (Ordnance Survey Open Names) and returns the matches.|
 |Get-MatchingPostcode |  Submit a postcode query and receive a complete list of postcode matches and all associated postcode data.|
 |Get-NearestOutwardCode| Returns nearest outcodes for a given longitude and latitude or a given Outcode|
 |Get-NearestPostcode   | Returns nearest postcodes for a given longitude and latitude, or a given postcode.|
 |Get-OutwardCode       | Geolocation data for the centroid of the outward code specified.|
+|Get-Place             | Returns a single place for a given Ordnance Survey (OSGB) place code.|
 |Get-PostcodeInfo      | Returns a single postcode entity for a given postcode.|
+|Get-RandomPlace       | Returns a random place and all available data for that place.|
 |Get-RandomPostcode    | Returns a random postcode and all available data for that postcode.|
 |Test-Postcode         | Convenience method to validate a postcode.|
 
@@ -106,6 +109,15 @@ Get-BulkNearestPostcode -Geolocation $places | ForEach-Object { $_.result.postco
 
 # Or from a CSV with Latitude and Longitude columns
 Import-Csv .\sites.csv | Get-BulkNearestPostcode -Limit 1 -Radius 500
+```
+
+### Find places
+``Get-MatchingPlace`` searches place names from the Ordnance Survey Open Names dataset (places are not available for Northern Ireland). ``Get-Place`` looks one up by its OSGB code, and ``Get-RandomPlace`` returns a random one. Codes can be piped from a search straight into ``Get-Place``.
+
+```powershell
+Get-MatchingPlace -Query 'Hampton' -Limit 5 | Select-Object code, name_1
+Get-MatchingPlace -Query 'Hampton' -Limit 1 | Get-Place
+Get-RandomPlace
 ```
 
 ### Use a self-hosted postcodes.io instance
