@@ -79,7 +79,8 @@ NestedModules = @(  './methods/Get-PostCodeInfo.psm1',
                     './methods/Get-Place.psm1',
                     './methods/Get-MatchingPlace.psm1',
                     './methods/Get-RandomPlace.psm1',
-                    './methods/Get-TerminatedPostcode.psm1'
+                    './methods/Get-TerminatedPostcode.psm1',
+                    './methods/Get-ScottishPostcode.psm1'
                 )
 
 # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
@@ -95,7 +96,8 @@ FunctionsToExport = @('Get-PostcodeInfo',
                 'Get-Place',
                 'Get-MatchingPlace',
                 'Get-RandomPlace',
-                'Get-TerminatedPostcode'
+                'Get-TerminatedPostcode',
+                'Get-ScottishPostcode'
                 )
 
 # Cmdlets to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no cmdlets to export.
