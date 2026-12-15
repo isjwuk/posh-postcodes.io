@@ -22,6 +22,7 @@ The following functions are included in this module.
 |Get-PostcodeInfo      | Returns a single postcode entity for a given postcode.|
 |Get-RandomPlace       | Returns a random place and all available data for that place.|
 |Get-RandomPostcode    | Returns a random postcode and all available data for that postcode.|
+|Get-TerminatedPostcode| Returns the termination date and last known coordinates for a terminated postcode.|
 |Test-Postcode         | Convenience method to validate a postcode.|
 
 ## Example Usage
@@ -119,6 +120,23 @@ Get-MatchingPlace -Query 'Hampton' -Limit 5 | Select-Object code, name_1
 Get-MatchingPlace -Query 'Hampton' -Limit 1 | Get-Place
 Get-RandomPlace
 ```
+
+### Lookup a terminated postcode
+``Get-TerminatedPostcode`` returns the year and month a postcode was terminated, plus its last known coordinates (Channel Islands and Isle of Man postcodes have none). A postcode that isn't in the terminated database, including one that is still live, raises an error, so ``Get-PostcodeInfo`` and ``Get-TerminatedPostcode`` are easy to tell apart.
+
+```powershell
+Get-TerminatedPostcode -Postcode 'AB1 0AA'
+
+postcode         : AB1 0AA
+year_terminated  : 1996
+month_terminated : 6
+eastings         : 385386
+northings        : 801193
+longitude        : -2.242858
+latitude         : 57.101459
+```
+
+The result holds the postcode, the year and month it was terminated, its last known Ordnance Survey grid reference (``eastings`` and ``northings``), and its last known ``longitude`` and ``latitude``.
 
 ### Use a self-hosted postcodes.io instance
 By default the module calls `https://api.postcodes.io`. To use a local or self-hosted copy of the API, set the `POSTCODESIO_BASEURL` environment variable before running any of the functions.
