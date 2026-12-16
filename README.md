@@ -139,6 +139,18 @@ latitude         : 57.101459
 
 The result holds the postcode, the year and month it was terminated, its last known Ordnance Survey grid reference (``eastings`` and ``northings``), and its last known ``longitude`` and ``latitude``.
 
+### Include terminated postcodes in a lookup
+By default ``Get-PostcodeInfo`` and ``Get-BulkPostcodeInfo`` only find live postcodes. Add ``-IncludeTerminated`` to fall back to the terminated postcodes lookup when a postcode isn't found. A terminated postcode comes back in the ``Get-TerminatedPostcode`` form, so a result with a ``year_terminated`` property is a terminated postcode. A postcode in neither database still raises an error in ``Get-PostcodeInfo``, or has a null ``result`` in ``Get-BulkPostcodeInfo``.
+
+```powershell
+Get-PostcodeInfo -Postcode 'AB1 0AA' -IncludeTerminated
+
+# Find which postcodes in a list have been terminated
+Import-Csv .\sites.csv | Get-BulkPostcodeInfo -IncludeTerminated | Where-Object { $_.result.year_terminated } | Select-Object query
+```
+
+There is no bulk endpoint for terminated postcodes, so ``Get-BulkPostcodeInfo -IncludeTerminated`` makes one extra API call for each postcode that wasn't found.
+
 ### Lookup a Scottish postcode
 ``Get-ScottishPostcode`` returns the Scottish Postcode Directory (SPD) data for a Scottish postcode, including council area, electoral ward, parliamentary constituencies, health board, data zone, and the matching GSS codes in the ``codes`` property. It is a separate function from ``Get-PostcodeInfo`` because the SPD holds different data, and some postcodes near the border can be on either side of it. A postcode that isn't in the SPD raises an error, and a non-Scottish postcode that is in the ONS Postcode Directory says so.
 

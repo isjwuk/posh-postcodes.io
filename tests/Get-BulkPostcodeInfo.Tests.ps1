@@ -50,4 +50,37 @@ Describe 'Get-BulkPostcodeInfo' {
     It 'Given a blank postcode it throws' {
         { Get-BulkPostcodeInfo -Postcodes 'SW1A 1AA', '   ' } | Should -Throw
     }
+    It 'Given a terminated postcode without -IncludeTerminated it returns a null result' {
+        $result=Get-BulkPostcodeInfo -Postcodes 'AB1 0AA'
+        @($result).Count | Should -Be 1
+        @($result)[0].query | Should -Be 'AB1 0AA'
+        @($result)[0].result | Should -BeNullOrEmpty
+    }
+    It 'Given a terminated postcode with -IncludeTerminated it returns the termination details' {
+        $result=Get-BulkPostcodeInfo -Postcodes 'AB1 0AA' -IncludeTerminated
+        @($result).Count | Should -Be 1
+        @($result)[0].query | Should -Be 'AB1 0AA'
+        @($result)[0].result.postcode | Should -Be 'AB1 0AA'
+        @($result)[0].result.year_terminated | Should -Be 1996
+    }
+    It 'Given live, terminated, and unknown postcodes with -IncludeTerminated it keeps the order' {
+        $result=Get-BulkPostcodeInfo -Postcodes 'SW1A 1AA', 'AB1 0AA', 'Banana', 'L4 0TH' -IncludeTerminated
+        @($result).Count | Should -Be 4
+        @($result)[0].result.postcode | Should -Be 'SW1A 1AA'
+        @($result)[0].result.PSObject.Properties.Name | Should -Not -Contain 'year_terminated'
+        @($result)[1].result.year_terminated | Should -Be 1996
+        @($result)[2].query | Should -Be 'Banana'
+        @($result)[2].result | Should -BeNullOrEmpty
+        @($result)[3].result.postcode | Should -Be 'L4 0TH'
+    }
+    It 'Given postcodes on the pipeline with -IncludeTerminated it looks each of them up' {
+        $result='SW1A 1AA', 'AB1 0AA' | Get-BulkPostcodeInfo -IncludeTerminated
+        @($result).Count | Should -Be 2
+        @($result)[1].result.year_terminated | Should -Be 1996
+    }
+    It 'Given more than 100 postcodes with -IncludeTerminated it still returns every result' {
+        $postcodes=1..101 | ForEach-Object { 'SW1A 1AA' }
+        $result=Get-BulkPostcodeInfo -Postcodes $postcodes -IncludeTerminated
+        @($result).Count | Should -Be 101
+    }
 }
