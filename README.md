@@ -22,6 +22,7 @@ The following functions are included in this module.
 |Get-PostcodeInfo      | Returns a single postcode entity for a given postcode.|
 |Get-RandomPlace       | Returns a random place and all available data for that place.|
 |Get-RandomPostcode    | Returns a random postcode and all available data for that postcode.|
+|Get-ScottishPostcode | Returns Scottish Postcode Directory data for a Scottish postcode.|
 |Get-TerminatedPostcode| Returns the termination date and last known coordinates for a terminated postcode.|
 |Test-Postcode         | Convenience method to validate a postcode.|
 
@@ -137,6 +138,13 @@ latitude         : 57.101459
 ```
 
 The result holds the postcode, the year and month it was terminated, its last known Ordnance Survey grid reference (``eastings`` and ``northings``), and its last known ``longitude`` and ``latitude``.
+
+### Lookup a Scottish postcode
+``Get-ScottishPostcode`` returns the Scottish Postcode Directory (SPD) data for a Scottish postcode, including council area, electoral ward, parliamentary constituencies, health board, data zone, and the matching GSS codes in the ``codes`` property. It is a separate function from ``Get-PostcodeInfo`` because the SPD holds different data, and some postcodes near the border can be on either side of it. A postcode that isn't in the SPD raises an error, and a non-Scottish postcode that is in the ONS Postcode Directory says so.
+
+```powershell
+Get-ScottishPostcode -Postcode 'EH99 1SP'
+```
 
 ### Use a self-hosted postcodes.io instance
 By default the module calls `https://api.postcodes.io`. To use a local or self-hosted copy of the API, set the `POSTCODESIO_BASEURL` environment variable before running any of the functions.
