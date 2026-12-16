@@ -2,6 +2,16 @@
 
 All notable changes to Posh-Postcodes.io are recorded here.
 
+## [1.0.0] - 2026-12-16
+
+First stable release. The module now covers every endpoint in the current postcodes.io API reference. From this version, the public functions, their parameters, and the shape of their output follow [semantic versioning](https://semver.org/).
+
+### Added
+- `Get-Place`, `Get-MatchingPlace`, and `Get-RandomPlace`: look up Ordnance Survey places by code, search them by name, and fetch a random one (#4).
+- `Get-TerminatedPostcode`: the year and month a postcode was terminated, plus its last known coordinates and grid reference (#27).
+- `-IncludeTerminated` on `Get-PostcodeInfo` and `Get-BulkPostcodeInfo`: fall back to the terminated postcodes lookup when a postcode isn't found. It is opt-in, so default behaviour is unchanged.
+- `Get-ScottishPostcode`: Scottish Postcode Directory data for a Scottish postcode (#3).
+
 ## [0.2.0] - 2026-12-11
 
 ### Added
