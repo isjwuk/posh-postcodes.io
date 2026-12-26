@@ -2,6 +2,14 @@
 
 All notable changes to Posh-Postcodes.io are recorded here.
 
+## [Unreleased]
+
+### Added
+- Tests for terminated Jersey, Isle of Man, and Guernsey postcodes in `Get-TerminatedPostcode`, checking the null grid reference and coordinates (#29).
+
+### Fixed
+- Help and README for `Get-TerminatedPostcode` now say that Channel Islands and Isle of Man postcodes have null `eastings`, `northings`, `longitude`, and `latitude`, not just null coordinates (#29).
+
 ## [1.0.0] - 2026-12-16
 
 First stable release. The module now covers every endpoint in the current postcodes.io API reference. From this version, the public functions, their parameters, and the shape of their output follow [semantic versioning](https://semver.org/).
