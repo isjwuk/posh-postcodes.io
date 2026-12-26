@@ -32,4 +32,25 @@ Describe 'Get-TerminatedPostcode' {
     It 'Given an empty postcode it throws' {
         { Get-TerminatedPostcode -Postcode '' } | Should -Throw
     }
+    Context 'Channel Islands and Isle of Man postcodes' {
+        It 'Given the terminated <Area> postcode <Postcode> it returns the termination details with no coordinates' -ForEach @(
+            @{ Postcode = 'JE1 0DJ'; Area = 'Jersey' },
+            @{ Postcode = 'IM1 1AA'; Area = 'Isle of Man' },
+            @{ Postcode = 'GY1 1AF'; Area = 'Guernsey' }
+        ) {
+            $result=Get-TerminatedPostcode -Postcode $Postcode
+            @($result).Count | Should -Be 1
+            $result.postcode | Should -Be $Postcode
+            $result.year_terminated | Should -Not -BeNullOrEmpty
+            $result.month_terminated | Should -Not -BeNullOrEmpty
+            $result.eastings | Should -BeNullOrEmpty
+            $result.northings | Should -BeNullOrEmpty
+            $result.latitude | Should -BeNullOrEmpty
+            $result.longitude | Should -BeNullOrEmpty
+            # The properties are present but null, rather than missing
+            'eastings', 'northings', 'longitude', 'latitude' | ForEach-Object {
+                $result.PSObject.Properties.Name | Should -Contain $_
+            }
+        }
+    }
 }

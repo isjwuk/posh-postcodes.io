@@ -123,7 +123,7 @@ Get-RandomPlace
 ```
 
 ### Lookup a terminated postcode
-``Get-TerminatedPostcode`` returns the year and month a postcode was terminated, plus its last known coordinates (Channel Islands and Isle of Man postcodes have none). A postcode that isn't in the terminated database, including one that is still live, raises an error, so ``Get-PostcodeInfo`` and ``Get-TerminatedPostcode`` are easy to tell apart.
+``Get-TerminatedPostcode`` returns the year and month a postcode was terminated, plus its last known coordinates (Channel Islands and Isle of Man postcodes have no coordinates or grid reference, so those properties are null). A postcode that isn't in the terminated database, including one that is still live, raises an error, so ``Get-PostcodeInfo`` and ``Get-TerminatedPostcode`` are easy to tell apart.
 
 ```powershell
 Get-TerminatedPostcode -Postcode 'AB1 0AA'

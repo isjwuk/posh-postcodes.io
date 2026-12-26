@@ -5,7 +5,8 @@
 .DESCRIPTION
     Looks up a postcode in the postcodes.io database of terminated postcodes. If it is found, the year and month
     the postcode was terminated are returned, together with its last known coordinates. Channel Islands and Isle
-    of Man postcodes do not carry coordinates, so their longitude and latitude are null.
+    of Man postcodes do not carry coordinates or a grid reference, so their eastings, northings, longitude, and
+    latitude are all null (the properties are still present).
 
     The result has these properties: postcode, year_terminated, month_terminated, eastings, northings, longitude,
     and latitude. The eastings and northings are the last known Ordnance Survey grid reference.
